@@ -35,7 +35,8 @@ The tables below compare resolved versions from each repository's lock files (`c
 | **Frontend language & state** | TypeScript `5.9.3` (`vue-tsc` `3.3.14`), Pinia `2.2.8` | JavaScript (ESM; TypeScript deferred to a later version, no Pinia in V1) |
 | **Styling & icons** | Tailwind CSS `4.3.5`, `tailwindcss-primeui` `0.6.1`, Sass `1.75.0`, FontAwesome 6, Material Symbols, Chart.js `4.4.2` | Tailwind CSS `4.3.5`, `tailwindcss-primeui` `0.6.1`, PrimeIcons `8.0.2` (no Sass, Chart.js, FontAwesome, or Material Symbols) |
 | **Testing & quality gates** | PHPUnit `9.6.38` (via `simple-phpunit`), ESLint `8.57.1`, Prettier `3.2.5` | PHPUnit `11.5.58`, PHPStan `2.3.7` (level 6), PHP-CS-Fixer `3.95.32`, ESLint `10.16.0`, Prettier `3.10.1`, GitHub Actions CI |
-| **Environments & scope** | Dev + Prod; includes JWT auth, Mailer/Mailpit, and nonce CSP | Dev + UAT + Prod (3-environment matrix, Pico PHP in prod); clean V1 starter (auth and mail deferred) |
+| **PHP package installer** | Composer 2 | Composer 2 (dev) + PicoPHP `v0.1.0` (`pico install --frozen` in prod image) |
+| **Environments & scope** | Dev + Prod; includes JWT auth, Mailer/Mailpit, and nonce CSP | Dev + UAT + Prod (3-environment matrix); clean V1 starter (auth and mail deferred) |
 
 ## What it contains
 
