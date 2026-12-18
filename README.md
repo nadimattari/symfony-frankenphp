@@ -1,6 +1,41 @@
 # Symfony-FrankenPHP
 
-This repository is a starting point for projects using the Symfony framework with FrankenPHP.
+> [!WARNING]
+> **This repository is no longer maintained.**
+> It is kept for historical reference only. For all new and future projects, use **[nadimattari/SymfonyVueJS](https://github.com/nadimattari/SymfonyVueJS)** instead.
+
+This repository was a starting point for projects using the Symfony framework with FrankenPHP.
+
+## Comparison with SymfonyVueJS
+
+[nadimattari/SymfonyVueJS](https://github.com/nadimattari/SymfonyVueJS) supersedes this repository as the active starter template. Notably, this repository uses **Webpack Encore** (which is in maintenance mode) for frontend assets, whereas **SymfonyVueJS** uses **Symfony Reprise** with Vite.
+
+The tables below compare resolved versions from each repository's lock files (`composer.lock`, `package-lock.json`) and Dockerfiles.
+
+### Core stack versions
+
+| Component | SymfonyFrankenPHP (this repo, v1.0.0) | [SymfonyVueJS](https://github.com/nadimattari/SymfonyVueJS) |
+|---|---|---|
+| **PHP** | `>=8.2` (8.2.36 in container, `composer.json` platform 8.2.35) | `8.4.*` (container `dunglas/frankenphp:1-php8.4-bookworm`) |
+| **Symfony** | `7.4.*` LTS (`framework-bundle` `7.4.21`) | `7.4.*` LTS (`framework-bundle` `7.4.24`) |
+| **FrankenPHP** | `dunglas/frankenphp:1-php8.2` (1.x, Caddy + Mercure, worker mode in prod) | `dunglas/frankenphp:1-php8.4-bookworm` (1.x, Caddy + Mercure, worker mode in prod) |
+| **Asset bundler** | **Webpack Encore** `4.7.0` / Webpack `5.91.0` (`symfony/webpack-encore-bundle` `2.4.2`) | **Symfony Reprise** `1.5.0` / Vite `8.4.0` (`@vitejs/plugin-vue` `6.0.11`) |
+| **Vue.js** | `3.5.46` (`vue-router` `4.3.0`) | `3.5.46` (`vue-router` `5.5.3`) |
+| **PrimeVue** | `5.0.5` Community (`@primevue/core` `5.0.5`, `@primeuix/themes` `3.1.1`, `primeicons` `7.0.0`) | `5.0.5` Community (`@primevue/core` `5.0.5`, `@primeuix/themes` `3.1.1`, `primeicons` `8.0.2`) |
+| **SakaiVue** | Upstream Sakai Vue `5.0.0` (`ec6b6ef`), full TypeScript + Encore port (not an npm package) | Sakai Vue 5 demo subset (27/28 primary routes + catch-all) ported to JS + Vite + Tailwind 4 with accessibility fixes (not an npm package) |
+
+### Other notable differences
+
+| Area | SymfonyFrankenPHP (this repo) | [SymfonyVueJS](https://github.com/nadimattari/SymfonyVueJS) |
+|---|---|---|
+| **Node.js** | Node 20 (`node:20-alpine`) | Node 22 (`node:22-bookworm`) |
+| **Database** | MariaDB `11.3.2` | PostgreSQL `19.0` (`postgres:19.0-trixie`) |
+| **API Platform** | `4.4.6` (`^4.2`) | `5.0.9` (`^5.0`) |
+| **Doctrine** | ORM `3.7.5`, DBAL `3.10.6`, DoctrineBundle `2.19.2`, Migrations `3.7.1` | ORM `3.8.0`, DBAL `4.6.0`, DoctrineBundle `3.4.2`, Migrations `4.0.1` |
+| **Frontend language & state** | TypeScript `5.9.3` (`vue-tsc` `3.3.14`), Pinia `2.2.8` | JavaScript (ESM; TypeScript deferred to a later version, no Pinia in V1) |
+| **Styling & icons** | Tailwind CSS `4.3.5`, `tailwindcss-primeui` `0.6.1`, Sass `1.75.0`, FontAwesome 6, Material Symbols, Chart.js `4.4.2` | Tailwind CSS `4.3.5`, `tailwindcss-primeui` `0.6.1`, PrimeIcons `8.0.2` (no Sass, Chart.js, FontAwesome, or Material Symbols) |
+| **Testing & quality gates** | PHPUnit `9.6.38` (via `simple-phpunit`), ESLint `8.57.1`, Prettier `3.2.5` | PHPUnit `11.5.58`, PHPStan `2.3.7` (level 6), PHP-CS-Fixer `3.95.32`, ESLint `10.16.0`, Prettier `3.10.1`, GitHub Actions CI |
+| **Environments & scope** | Dev + Prod; includes JWT auth, Mailer/Mailpit, and nonce CSP | Dev + UAT + Prod (3-environment matrix, Pico PHP in prod); clean V1 starter (auth and mail deferred) |
 
 ## What it contains
 
